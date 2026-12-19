@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume | Ananya Rao</title>
+  <meta name="description" content="Printable, interactive Resume featuring experience, education, skills, projects, and certifications." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" data-bind="brandInitials">AR</span>
+        <span data-bind="fullName">Ananya Rao</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul id="navLinks" class="site-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="biodata.html">Bio-data</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost btn-sm" data-open-customize>Customize</button>
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Switch to dark theme">
+          <span class="theme-label">Dark</span>
+        </button>
+        <button type="button" id="navToggle" class="icon-btn menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-section">
+      <div class="container">
+        <div class="page-toolbar no-print">
+          <div>
+            <span class="badge">Curriculum Vitae</span>
+            <h1>Resume</h1>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-print>Print / Save PDF</button>
+            <button type="button" id="downloadJsonBtn" class="btn btn-secondary btn-sm">Export JSON</button>
+            <a href="biodata.html" class="btn btn-secondary btn-sm">View Bio-data</a>
+          </div>
+        </div>
+
+        <article id="resumeSheet" class="document-sheet">
+          <header class="sheet-header">
+            <div>
+              <h2 data-bind="fullName">Ananya Rao</h2>
+              <p class="sheet-subtitle" data-bind="role">Full-Stack Web Developer &amp; UI Engineer</p>
+            </div>
+            <div class="contact-list">
+              <span data-bind="location">Bengaluru, India</span>
+              <a data-bind="emailHref" href="mailto:ananya.rao.dev@example.com">ananya.rao.dev@example.com</a>
+              <a data-bind="phoneHref" href="tel:+919876543210">+91 98765 43210</a>
+              <span>
+                <a data-bind="githubHref" href="https://github.com/example" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+                <a data-bind="linkedinHref" href="https://linkedin.com/in/example" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </span>
+            </div>
+          </header>
+
+          <section class="doc-section">
+            <h3>Summary</h3>
+            <p data-bind="summary" style="color: var(--text-muted); margin-bottom: 0;"></p>
+          </section>
+
+          <section class="doc-section">
+            <div class="doc-section-header">
+              <h3>Technical Skills</h3>
+              <div id="skillTabs" class="filter-pills no-print" role="group" aria-label="Filter skills by category">
+                <button type="button" class="pill-btn active" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="pill-btn" data-filter="frontend" aria-pressed="false">Frontend</button>
+                <button type="button" class="pill-btn" data-filter="backend" aria-pressed="false">Backend</button>
+                <button type="button" class="pill-btn" data-filter="tools" aria-pressed="false">Tools</button>
+              </div>
+            </div>
+            <div id="skillList" class="skills-grid"></div>
+          </section>
+
+          <section class="doc-section">
+            <h3>Experience</h3>
+            <div id="experienceList" class="timeline"></div>
+          </section>
+
+          <section class="doc-section">
+            <h3>Selected Projects</h3>
+            <div id="resumeProjectsList" class="project-list"></div>
+          </section>
+
+          <section class="doc-section">
+            <h3>Education</h3>
+            <div id="educationList" class="timeline"></div>
+          </section>
+
+          <section class="doc-section">
+            <div class="two-col-doc">
+              <div>
+                <h3>Certifications</h3>
+                <ul id="certList" class="cert-list"></ul>
+              </div>
+              <div>
+                <h3>Key Achievements</h3>
+                <ul id="achievementList" class="bullet-list" style="margin-bottom: 1.25rem;"></ul>
+                <h3>Core Competencies</h3>
+                <div id="coreTags" class="chip-row"></div>
+              </div>
+            </div>
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="backToTop" class="back-to-top no-print" aria-label="Back to top">&uarr;</button>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; <span data-bind="year">2026</span> <span data-bind="fullName">Ananya Rao</span>. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="biodata.html">Bio-data</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

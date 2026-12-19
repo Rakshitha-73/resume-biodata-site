@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio-data | Ananya Rao</title>
+  <meta name="description" content="Formal, printable, and searchable Bio-data sheet with personal details, educational summary, family background, and declaration." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" data-bind="brandInitials">AR</span>
+        <span data-bind="fullName">Ananya Rao</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul id="navLinks" class="site-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="biodata.html">Bio-data</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost btn-sm" data-open-customize>Customize</button>
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Switch to dark theme">
+          <span class="theme-label">Dark</span>
+        </button>
+        <button type="button" id="navToggle" class="icon-btn menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-section">
+      <div class="container">
+        <div class="page-toolbar no-print">
+          <div>
+            <span class="badge">Personal Profile</span>
+            <h1>Bio-data</h1>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-print>Print / Save PDF</button>
+            <button type="button" id="copyBiodataBtn" class="btn btn-secondary btn-sm">Copy Summary</button>
+            <a href="resume.html" class="btn btn-secondary btn-sm">View Resume</a>
+          </div>
+        </div>
+
+        <article id="biodataSheet" class="document-sheet">
+          <header class="sheet-header biodata-header">
+            <div>
+              <h2>BIO-DATA</h2>
+              <p class="sheet-subtitle">Personal &amp; Academic Information</p>
+            </div>
+            <div class="avatar-square" data-bind="brandInitials">AR</div>
+          </header>
+
+          <div class="biodata-tools no-print">
+            <div class="jump-links">
+              <a href="#sec-personal">Personal</a>
+              <a href="#sec-education">Education</a>
+              <a href="#sec-experience">Experience</a>
+              <a href="#sec-family">Family</a>
+              <a href="#sec-interests">Languages &amp; Interests</a>
+            </div>
+            <input id="bioSearch" type="search" class="search-input" placeholder="Search bio-data..." aria-label="Search bio-data sections" />
+          </div>
+
+          <p id="bioNoResults" style="display:none; color: var(--text-muted); padding: 1rem 0;">No bio-data sections matched your search term.</p>
+
+          <section id="sec-personal" class="doc-section bio-section">
+            <button type="button" class="bio-toggle-head" aria-expanded="true">
+              <span>Personal Details</span>
+              <span class="chev" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="bio-section-body">
+              <table class="info-table">
+                <tbody id="bioPersonalBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="sec-education" class="doc-section bio-section">
+            <button type="button" class="bio-toggle-head" aria-expanded="true">
+              <span>Educational Summary</span>
+              <span class="chev" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="bio-section-body">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Qualification</th>
+                      <th>Institution</th>
+                      <th>Board / University</th>
+                      <th>Year</th>
+                      <th>Score / CGPA</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bioEduBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section id="sec-experience" class="doc-section bio-section">
+            <button type="button" class="bio-toggle-head" aria-expanded="true">
+              <span>Professional Experience</span>
+              <span class="chev" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="bio-section-body">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Role</th>
+                      <th>Organization</th>
+                      <th>Period</th>
+                      <th>Focus</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bioExpBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section id="sec-family" class="doc-section bio-section">
+            <button type="button" class="bio-toggle-head" aria-expanded="true">
+              <span>Family Background</span>
+              <span class="chev" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="bio-section-body">
+              <table class="info-table">
+                <tbody id="bioFamilyBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="sec-interests" class="doc-section bio-section">
+            <button type="button" class="bio-toggle-head" aria-expanded="true">
+              <span>Languages Known, Hobbies &amp; Strengths</span>
+              <span class="chev" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="bio-section-body">
+              <div class="two-col-doc">
+                <div>
+                  <h4 style="margin-bottom: 0.6rem;">Hobbies &amp; Technical Interests</h4>
+                  <ul id="bioHobbiesList" class="bullet-list"></ul>
+                </div>
+                <div>
+                  <h4 style="margin-bottom: 0.6rem;">Personal Strengths &amp; Languages</h4>
+                  <ul id="bioStrengthsList" class="bullet-list"></ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="declaration-box">
+            <h4>Declaration</h4>
+            <p id="bioDeclarationText"></p>
+            <div class="declaration-meta">
+              <div>
+                <div><strong>Place:</strong> <span id="bioPlace">Bengaluru</span></div>
+                <div><strong>Date:</strong> <span data-bind="today">19 December 2026</span></div>
+              </div>
+              <div class="signature-block">
+                <img src="assets/signature.svg" alt="Stylized signature" />
+                <div class="signature-line"><span data-bind="fullName">Ananya Rao</span> (Signature)</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="backToTop" class="back-to-top no-print" aria-label="Back to top">&uarr;</button>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; <span data-bind="year">2026</span> <span data-bind="fullName">Ananya Rao</span>. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="resume.html">Resume</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

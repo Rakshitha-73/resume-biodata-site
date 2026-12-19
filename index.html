@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ananya Rao | Resume &amp; Bio-data</title>
+  <meta name="description" content="Multi-page personal website featuring Resume, Bio-data, Projects, and Contact pages built with HTML, CSS, jQuery, and JavaScript." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" data-bind="brandInitials">AR</span>
+        <span data-bind="fullName">Ananya Rao</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul id="navLinks" class="site-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="biodata.html">Bio-data</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost btn-sm" data-open-customize>Customize</button>
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Switch to dark theme">
+          <span class="theme-label">Dark</span>
+        </button>
+        <button type="button" id="navToggle" class="icon-btn menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge"><span data-bind="role">Full-Stack Web Developer</span> &bull; <span data-bind="degreeShort">B.E. CSE</span></span>
+          <h1 class="hero-title">Hello, I'm <span class="accent-text" data-bind="fullName">Ananya Rao</span>.</h1>
+          <p class="hero-subtitle" data-bind="tagline">Building crisp, accessible web applications with thoughtful interfaces and reliable backend systems.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="resume.html">View Resume</a>
+            <a class="btn btn-secondary" href="biodata.html">View Bio-data</a>
+            <a class="btn btn-ghost" href="contact.html">Contact</a>
+          </div>
+          <div id="heroStats" class="quick-stats" aria-label="Key highlights"></div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-top">
+            <div class="avatar-circle" data-bind="brandInitials">AR</div>
+            <h2 class="hero-card-name" data-bind="fullName">Ananya Rao</h2>
+            <p class="hero-card-role" data-bind="role">Full-Stack Web Developer &amp; UI Engineer</p>
+          </div>
+          <ul class="mini-info">
+            <li><span>Location</span><strong data-bind="location">Bengaluru, India</strong></li>
+            <li><span>Education</span><strong data-bind="degreeShort">B.E. CSE (8.92 CGPA)</strong></li>
+            <li><span>Status</span><strong data-bind="availability">Open to opportunities</strong></li>
+          </ul>
+          <div id="heroChips" class="chip-row"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Explore My Profile</h2>
+          <p>Switch seamlessly between my career-focused Resume and structured Bio-data sheet.</p>
+        </div>
+
+        <div class="two-col">
+          <article class="card card-hover">
+            <div class="card-icon">CV</div>
+            <h3>Resume</h3>
+            <p>Tailored for recruiters and technical teams with interactive skill filters, timeline highlights, and A4 print layout.</p>
+            <ul class="check-list">
+              <li>Professional Summary &amp; Experience</li>
+              <li>Interactive jQuery Skill Filters</li>
+              <li>Projects, Education &amp; Certifications</li>
+              <li>One-click Print / Save PDF &amp; JSON Export</li>
+            </ul>
+            <a class="card-link" href="resume.html">Open Resume &rarr;</a>
+          </article>
+
+          <article class="card card-hover">
+            <div class="card-icon">BD</div>
+            <h3>Bio-data</h3>
+            <p>Formal personal, academic, and family profile presented in clean bordered tables with live search and declaration.</p>
+            <ul class="check-list">
+              <li>Personal &amp; Contact Information Table</li>
+              <li>Academic Qualifications Summary</li>
+              <li>Family Background, Hobbies &amp; Strengths</li>
+              <li>Signed Declaration &amp; Print Formatting</li>
+            </ul>
+            <a class="card-link" href="biodata.html">Open Bio-data &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Core Focus Areas</h2>
+          <p>Built cleanly using semantic HTML5, modern CSS custom properties, jQuery 3.7.1, and vanilla JavaScript.</p>
+        </div>
+
+        <div class="three-col">
+          <article class="card">
+            <h3>Frontend &amp; UI Systems</h3>
+            <p>Accessible semantic markup, responsive Flexbox &amp; Grid layouts, light/dark themes, and clean typography.</p>
+          </article>
+          <article class="card">
+            <h3>jQuery &amp; JavaScript</h3>
+            <p>Interactive skill filtering, smooth accordions, searchable bio-data tables, project modals, and client-side form validation.</p>
+          </article>
+          <article class="card">
+            <h3>Print &amp; Cloud Ready</h3>
+            <p>Dedicated A4 <code>@media print</code> styles and zero-build static assets ready for Railway, GitHub Pages, Vercel, or Netlify.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="backToTop" class="back-to-top no-print" aria-label="Back to top">&uarr;</button>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; <span data-bind="year">2026</span> <span data-bind="fullName">Ananya Rao</span>. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="resume.html">Resume</a>
+        <a href="biodata.html">Bio-data</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
